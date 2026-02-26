@@ -1,12 +1,110 @@
 CORE SACCO DOMAIN DESIGN
+========================
 
-This system will manage:
+This document defines the core business entities of the system.
 
-1. Branches
-2. Employees
-3. Users (authentication)
-4. Members
-5. Accounts
+Branch
+------
+Represents a physical SACCO branch.
 
-Goal:
-Build a secure, structured, banking-grade system step by step.
+Fields:
+- BranchId
+- Name
+- Address
+- PhoneNumber
+- CreatedAt
+
+
+Department
+----------
+Represents organizational departments.
+
+Fields:
+- DepartmentId
+- Name
+- ParentDepartmentId
+
+
+JobTitle
+--------
+Defines employee roles.
+
+Fields:
+- JobTitleId
+- Name
+
+
+Employee
+--------
+Represents SACCO staff.
+
+Fields:
+- EmployeeId
+- StaffId
+- FirstName
+- LastName
+- DateOfBirth
+- BranchId
+- DepartmentId
+- JobTitleId
+- Salary
+
+
+User
+----
+System login account.
+
+Fields:
+- UserId
+- EmployeeId
+- Username
+- PasswordHash
+- RoleId
+- Status
+
+
+Role
+----
+Defines system roles.
+
+Fields:
+- RoleId
+- Name
+
+
+Member
+------
+Represents SACCO members.
+
+Fields:
+- MemberId
+- MemberNumber
+- FirstName
+- LastName
+- DateOfBirth
+- BranchId
+- CreatedAt
+
+
+Account
+-------
+Represents financial accounts.
+
+Fields:
+- AccountId
+- AccountNumber
+- AccountType
+- Balance
+- CreatedAt
+
+
+AccountMember
+-------------
+Links members to accounts.
+
+Fields:
+- AccountId
+- MemberId
+- Status
+- OpenedAt
+- ClosedAt
