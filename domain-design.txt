@@ -1,0 +1,12 @@
+CORE SACCO DOMAIN DESIGN
+
+This system will manage:
+
+1. Branches
+2. Employees
+3. Users (authentication)
+4. Members
+5. Accounts
+
+Goal:
+Build a secure, structured, banking-grade system step by step.
